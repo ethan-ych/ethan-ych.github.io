@@ -9,9 +9,9 @@ toc:
     levels: 2
 toc_label: Jump to Semester
 ---
-In these reviews, I chose to focus on how each class would fit into my (and maybe your) Computer Science education, rather than giving advice on how to succeed in the course. I think CMU has a unique curriculum in the sense that it exposes you to many fundamental areas of the field, and I hope this guide can help you take advantage of that. It is worth noting that I wrote all these reviews after completing undergrad, so I was able to evaluate these courses with a fuller picture. 
+In these reviews, I chose to focus on how each class would fit into my (and maybe your) computer science education, rather than giving advice on how to succeed in the course. I think CMU has a unique curriculum in the sense that it exposes you to many fundamental areas of the field, and I hope this guide can help you take advantage of that. It is worth noting that I wrote all these reviews after completing undergrad, so I was able to evaluate these courses with a fuller picture. 
 
-This page contains (or at least will contain) every class I took at CMU, not just limited to CS or math. If you don't see any comment on a particular course, it probably means that I don't have much to say about it. Lastly, if you have any questions about the reviews, please don't hesitate to reach out to me! I'd be glad to know someone is reading my reviews. 
+This page contains every class I took at CMU, not just limited to CS or math. If you don't see any comment on a particular course, it probably means that I don't have much to say about it. Lastly, if you have any questions about the reviews, please don't hesitate to reach out to me! I'd be glad to know someone is reading my reviews. 
 
 *Disclaimer: These reviews are entirely based on my own experiences and opinions. Other students may have very different perspectives on the same courses, so take my thoughts as just one viewpoint among many.*
 
@@ -20,16 +20,44 @@ This page contains (or at least will contain) every class I took at CMU, not jus
 ##### **10\-623 Generative AI**
 ###### *Matt Gormley, Aran Nayebi*
 
+I had space for one non-introductory ML course, and I gave the choice quite a bit of thought. I finally landed on Gen AI, since I think most people can agree that, until proven otherwise, generative AI is the future.
+
+This course may sound like it was created merely for students to collect a buzzword on their resumes, but that is not the case at all. It went deep into foundational models, including transformers and diffusion models, and then moved on to multimodal models, their applications, and training techniques. Overall, it gives a broad survey of the field while going beyond a basic explanation of how generative AI works.
+
+I knew I'd be working as a software engineer, and I mainly wanted to understand the tools I'd use on the job. For that purpose, the course did more than enough. It brought me up to speed on recent developments in AI, and for the first time I felt like I understood modern AI. However, I can't speak to how someone who specializes in AI/ML would find the course. The course takes a pretty top-down approach: it often starts with "what it is" and then "why it works," instead of deriving the model from ground up. The programming assignments follow the same approach. You fill in parts of an existing implementation instead of implementing the whole architecture yourself. I can see that this might be the most efficient way to teach a field as broad and fast-changing as generative AI, but I can also see some people being dissatisfied with the more ad hoc progression.
+
+This builds up to my main complaint about the course: it seems unsure how much math to include. Since it takes a top-down approach, it would often throw a very complex objective function at you and try to explain each of its components. However, without a proper introduction to statistics and topics like probabilistic graphical models, it feels more like memorizing the formula than understanding how it was derived. The course also goes deep into some mathematical expressions while hand-waving others seemingly arbitrarily.
+
 ##### **15\-640 Distributed Systems**
 ###### *Mahadev Satyanarayanan, Padmanabhan Pillai*
+
+A very traditional systems course. There is barely any fluff: you study the fundamentals of distributed systems, including remote procedure calls (RPCs), caching, scaling, and fault tolerance. None of the assignments or projects were that exciting — something like calculating the latency of an RPC is, quite frankly, boring. Still, it turned out to be one of the most useful courses I took at CMU. As my MSCS advisor put it, "These days most of the world is made out of distributed systems." I work on serverless infrastructure now, and what I saw in the course serves as good context for understanding how our systems are designed.
+
+Do note that the fall and spring versions of this course are taught very differently, and I've heard that the fall version is more modern and operates at a higher level of abstraction. I can't, however, say how the two compare, since I only took the spring version.
 
 ##### **15\-756 Randomized Algorithms**
 ###### *William Kuszmaul*
 
-##### **15\-852 Parallel and Concurrent Algorithms**
-###### *Guy Blelloch* 
+This is a great course on randomized algorithms. I'm particularly impressed by how well organized the class is: Bill always comes fully prepared, his blackboard writing is clear and carefully thought out, and he balances difficulty and depth well in each topic.
 
-To be populated...
+Randomized algorithms are familiar to most CS undergrads, since quicksort is our best friend. However, this grad-level course shows you that we've merely scratched the surface of the power of randomized algorithms. It introduces the indispensable Chernoff bound, sharpens your technique for proving results with high probability, and builds on that foundation to show how much we can do with randomization.
+
+To me, the fascinating part of randomized algorithms is how often painfully trivial operations can lead to a clean bound, albeit via very complex analysis. Take Moser's Fix-it algorithm for k-SAT as an example: you literally just keep resampling undesired outcomes, and boom, you get yourself an efficient algorithm.
+
+That said, the course does still have some components that I'm not the biggest fan of. First, the analysis could get pretty fiddly, and I often felt like we were just tuning parameters, getting the constants or asymptotics right until we got the desired bound. But honestly, this is a big part of modern algorithms research, so that wasn't exactly surprising. Second, as in many grad-level classes, the content depends heavily on the instructor's research interests, and for that reason we spent a lot of time on randomized data structures, especially hash tables, which I found less intriguing.
+
+##### **15\-852 Parallel and Concurrent Algorithms**
+###### *Guy Blelloch*
+
+It's quite something to think that I started my CMU CS education with 15-122 and ended it with 15-852, more than 700 apart. (Course numbers are only weakly correlated with difficulty, but still.) If you've read my <a href="#15-210">review of 15-210</a>, the introductory course on parallel algorithms, you might wonder why I chose to take this class. After I took an advanced algorithms class like 15-451, studying parallelism was an entirely different story. It felt a lot more natural, and I no longer felt like I had to force my sequential way of thinking into a parallel framework.
+
+Guy is a pioneer in parallel algorithms who has made foundational contributions, and I was fortunate to learn from the master himself. One of the first things we covered was parallel prefix scan, a building block of GPU computing. The algorithm we learned for it was the one that bears his name, the Blelloch scan. Although this is a theory course, that connection to real hardware comes up throughout. We discuss how to implement the algorithms and what affects their performance in practice.
+
+The course covers parallel versions of familiar algorithms alongside more advanced techniques. As mentioned in my 15-210 review, parallelizing an algorithm often requires extra or even completely different insights, and some parallel algorithms are downright mind-bending (see <a href='https://arxiv.org/abs/1307.3692'>Parallel Graph Decompositions</a>: it relies on shifting based on a backward exponential distribution). But honestly, once you get used to the parallel mindset, it doesn't feel too different from designing sequential algorithms, just with extra constraints.
+
+Additionally, I appreciate the opportunity to work on my first (and probably last) theory paper as the <a href="{{ '/projects/pma/' | relative_url }}">course project</a> and as a finale to my CMU career. I don't know if I'd ever get into algorithm research since the project showed me firsthand that modern algorithms research often involves so much technical complexity that the core intuition can get buried. That said, I still liked the class and it's a good one for training your algorithmic thinking muscles.
+
+<br>
 
 ## Fall 2025
 
@@ -47,7 +75,7 @@ Another aspect that could be improved is helping students see the big picture of
 
 Databases is one of the most popular open-access CMU courses due to its remarkable design and Andy's one-of-a-kind personality. As someone who took the course on campus, I can confirm it fully deserves its reputation on both fronts (among many of the wild things Andy did, he hired a course DJ for the lectures).
 
-I used to treat a database management system (DBMS) as a black box and I'm sure many engineers still do. It's hard to imagine how a query that seems to require a literal linear scan across billions of rows can finish executing within milliseconds. Well, it's not black magic — this course details all the effort poured into designing and building an efficient DBMS at every layer (the disk manager, buffer pool manager, query optimizer, and execution engine). It also showed me that database architecture is far from a solved problem, and many researchers and startups are trying to build or contribute to the next big DBMS. 
+I used to treat a database management system (DBMS) as a black box and I'm sure many engineers still do. It's hard to imagine how a query that seems to require a literal linear scan across billions of rows can finish executing within milliseconds. It's not black magic — this course details all the effort poured into designing and building an efficient DBMS at every layer (the disk manager, buffer pool manager, query optimizer, and execution engine). It also showed me that database architecture is far from a solved problem, and many researchers and startups are trying to build or contribute to the next big DBMS. 
 
 Finding out how a DBMS is actually built is intriguing, though the implementation gets incredibly messy in practice — especially when concurrency control comes into the picture. The course also uses modern C++, which adds another layer of complexity for those without prior experience. If you are naturally drawn to low-level optimization and writing fast code, you'll be very at home.
 
@@ -60,11 +88,12 @@ There was something I didn't appreciate during the semester: I had assumed that 
 ##### **15\-714 Resource Aware Programming Languages**
 ###### *Jan Hoffmann*
 
-It is probably hard to imagine exactly what is taught in this course just from its name. Indeed, Jan's research on static resource analysis is highly specific, even within the already niche field of programming language theory. However, the course is a beautiful demonstration of how a type system can do far more than just preventing trivial bugs — it can go so far as to automatically bound the worst-case runtime of a complicated algorithm.
+It is probably hard to imagine what is taught in this course just from its name. Indeed, Jan's research on static resource analysis is highly specific, even within the already niche field of programming language theory. However, the course is a beautiful demonstration of how a type system can do far more than just preventing trivial bugs — it can go so far as to automatically bound the worst-case runtime of a complicated algorithm.
 
-The course starts with foundational concepts, including amortized analysis and the statics and dynamics of programming languages, before moving on to bounded languages that naturally capture polynomial-time complexity. Here, you start seeing how restricting a language's expressivity allows you to cleanly bound its runtime (see my <a href="{{ '/projects/lfpl_plus/' | relative_url }}">course project</a> for more insight). All of this builds up to Automatic Amortized Resource Analysis (AARA). Instead of limiting expressivity, AARA embeds potential functions directly into the type system to track resource metrics, generating a system of linear constraints that an off-the-shelf Linear Programming (LP) solver can automatically optimize.
+The course starts with foundational concepts, including amortized analysis and the statics and dynamics of programming languages, before moving on to languages that naturally capture polynomial-time complexity. Here, you start seeing how restricting a language's expressivity allows you to cleanly bound its runtime (see my <a href="{{ '/projects/lfpl_plus/' | relative_url }}">course project</a> for more insight). All of this builds up to Automatic Amortized Resource Analysis (AARA). Instead of limiting expressivity, AARA embeds potential functions directly into the type system to track resource metrics, generating a system of linear constraints that an off-the-shelf Linear Programming (LP) solver can automatically optimize.
 
 Naturally, analyzing the precise runtime of an arbitrary program is an undecidable problem, so this approach does come with inherent limitations. However, it finds applications in resource-critical scenarios like writing a cryptographic contract. In my opinion, this field of study is fascinating because it is deeply grounded in rigorous, abstract PL theory, yet gives rise to tools that are practically deployable and address one of the most fundamental questions in CS. For this reason, if I ever decide to pursue a PhD, this is one of the top areas I would look into (to try this tool yourself, check out <a href='https://www.raml.co/'>RaML</a>).
+<br>
 
 ## Spring 2025
 
@@ -110,6 +139,7 @@ This is definitely one of the most niche courses in CS, but it can be very rewar
 Abstract algebra is fundamental to math and has applications in (theoretical) CS, e.g. error-correcting codes. This was not an easy course for me: proofs are often highly non-obvious and rely on lemmas proven within or outside the course, especially in number theory. In fact, I was quite annoyed by the latter point, since I often found myself stuck on a proof only to realize that it relied on some lemma mentioned in class two weeks ago. Well, maybe that’s just how algebra is.
 
 We went through group theory, ring theory, and some field theory. I do think I gained some insights into math, since algebra studies the underlying structures of sets like invertible matrices and integers mod *n* and explains why they have certain properties. Beyond that, I can’t say I enjoyed learning the material that much.
+<br>
 
 ## Fall 2024
 
@@ -140,7 +170,7 @@ The math behind the theory is still interesting and I wish I had spent more time
 
 For my 15-354 CDM's final project, I chose to implement a <a href='https://github.com/ethan-ych/DPLL-Visualized'>DPLL SAT solver</a> and thought it was interesting. This led me to finding Marijn, whose work is in automated reasoning and especially SAT solving, when I was looking for some research experience. 
 
-You can read about my project <a href="{{ '/projects/sat_solver/' | relative_url }}">here</a>. One advice I can give on finding a professor to work with is don't be afraid of cold emailing and sending follow-ups. Many professors in SCS will be happy to discuss potential projects, given that they have advising capacity and your background aligns with their work. Most professors are extremely busy so follow-ups will help them notice your email.
+You can read about my project <a href="{{ '/projects/sat_solver/' | relative_url }}">here</a>. One advice I can give on finding a professor to work with is don't be afraid of cold emailing and sending follow-ups. Many professors in the CS department will be happy to discuss potential projects, given that they have advising capacity and your background aligns with their work. Most professors are extremely busy so follow-ups will help them notice your email.
 
 ##### **54\-191 Acting for Non\-Majors**
 ###### *Gab Cody*
@@ -155,6 +185,7 @@ All in all, I developed an appreciation for good acting through this class. I do
 ###### *Lydia Yang, Samuel Chen, Alisa Lo*
 
 This is a great opportunity to learn about tea and different countries' tea cultures. The best part is that you get to try the tea introduced in class that day! Also, not to brag but I won the final <a href="{{ '/assets/img/teaco.jpg' | relative_url }}">Kahoot</a>.
+<br>
 
 ## Summer 2024
 
@@ -166,6 +197,7 @@ This is a required course for the math minor and it makes sense since analysis i
 It was really interesting to think about continuous math from a proof-based standpoint, since many results in calculus are non-obvious or even counterintuitive until you establish and derive from a rigorous definition. For example, did you know that <a href='https://en.wikipedia.org/wiki/Thomae%27s_function'>this function</a> is continuous at all irrational points by definition of continuity? When doing analysis problems, I liked to visualize a Desmos graphing calculator in my head and zoom in or out indefinitely to get intuition, and it was a whole lot of fun. 
 
 The only unfortunate part was that this was a summer course, so it sort of rushed through derivation and integration, which I wish I had more time to understand in depth. Analysis is relatively unrelated to CS, but I still really enjoyed it — it felt a lot more elegant than abstract algebra or anything discrete I’ve studied (at least to me).
+<br>
 
 ## Spring 2024
 
@@ -193,7 +225,7 @@ Did I mention that most teams write their compilers in OCaml? In my semester, th
 
 What are some reasons why you should study compiler design? Personally I'd give three. First, compilers are the translator between how humans think and how machines think. I think knowledge at this level of abstraction is fundamental to a computer science student. Second, compilers is a great example of how different areas in computer science work together to create a great product. You have programming language theory in the frontend (parsing/typechecking), system programming in the backend (x86 generation), and finally algorithms for optimization (e.g. graph theory for register allocation). Lastly, very few other courses give you the freedom to design a system at this scale. Indirectly, you'll learn a lot about teamwork and how to evaluate and compare different solutions. 
 
-If you've read this far and believe you want to take this class, here's a full disclosure: this class doesn't just have a huge amount of work but its debugging experience can be grueling. The language specification has a million details, assembly language is naturally messy (seg faults!), and most importantly is what I call "higher-order debugging." You are trying to find a bug in your code that produces a bug in its output code, and it's TRICKY. Once I spent a week looking for a bug only to find out that my partner overwrote one register that was spare in earlier labs. 
+If you've read this far and believe you want to take this class, here's a full disclosure: this class doesn't just have a huge amount of work but its debugging experience can be grueling. The language specification has a million details, assembly language is naturally messy (seg faults!), and most importantly we have what I call "higher-order debugging." You are trying to find a bug in your code that produces a bug in its output code, and it's TRICKY. Once I spent a week looking for a bug only to find out that my partner overwrote one register that was spare in earlier labs. 
 
 Overall, this class does a great job teaching you how a compiler works and it gave me confidence in my ability to implement a large codebase. It does still have room for improvement: I personally find the deduction for failed test cases too punishing, and I wish we had received more feedback on our design choices. Having written so much, I'll let you decide if this class is right for you — one way or another, it'll probably be a core memory of your time studying CS at CMU. 
 
@@ -209,6 +241,7 @@ More specifically, here are some topics that this class covers: energy, nuclear 
 I must also mention that Prof. Deserno is an engaging lecturer and a professor that really cares about students' learning, and I was glad to be able to have some meaningful discussions with him. The bottom line is, unless you're already a physics enthusiast, you'll likely learn a lot of new things and have some of your misconceptions corrected — so take this class if you want to learn some fun physics without much extra workload!
 
 ##### **84\-275 Comparative Politics**
+<br>
 
 ## Fall 2023
 
@@ -236,16 +269,16 @@ CDM covers topics like models of computation (primitive recursion/register machi
 
 Klaus has been teaching theory at CMU for a long time and CDM is his signature class. He is extremely knowledgeable and humorous in his own way so I really enjoyed the lectures. His teaching style is kind of hit or miss though since I've heard people reacting differently to his lectures. 
 
-On to why I said you should think twice before picking this class as your first non-introductory theory class. The biggest reason is this class is more of a "introducing topics Klaus finds amusing" class: it deviates quite a lot from the mainstream theory topics. Check out <a href='http://theory.cs.cmu.edu/'>other CMU theory professors'</a> research interests to get an idea of the active research areas, and you will likely find very little overlap with what CDM covers. Furthermore, as described earlier, Klaus frequently touches upon other mathematical fields like logic, algebra, and even analysis, and I was definitely not equipped with proper knowledge to fully appreciate the material. 
+On to why I said you should think twice before picking this class as your first non-introductory theory class. The biggest reason is this class is more of a "introducing topics Klaus finds amusing" class: it deviates quite a lot from the mainstream theory topics. Check out <a href='http://theory.cs.cmu.edu/'>other CMU theory professors'</a> research interests to get an idea of the active research areas, and you will likely find very little overlap with what CDM covers. Furthermore, as described earlier, Klaus frequently touches upon other mathematical fields like logic, algebra, and even analysis, and I was definitely not equipped with proper knowledge to fully appreciate the material. I'd go as far as to say I wish I hadn't taken this course and instead spend the time on something else that aligns better. 
 
 If you find yourself interested in CS theory, I would probably recommend going straight to 451 and 455 and then start taking grad level theory classes. However, if you're mathematically mature and wish to explore the less beaten path, CDM won't disappoint you. 
 
 ##### **21\-301 Combinatorics**
 ###### *Alan Frieze*
 
-You just have to take combinatorics if you're a CS student that's also doing math, right? I practically had no idea what combinatorics entails beyond counting before taking this class, so some of the topics like probabilistic and linear algebraic methods were quite eye-opening to me. We also covered other topics like Ramsey theory and Polya theory of counting. (Beware the content may vary depending on the instructor)
+You just have to take combinatorics if you're a CS student that's also doing math, right? I practically had no idea what combinatorics entails beyond counting before taking this class, so some of the topics like probabilistic and linear algebraic methods were quite eye-opening to me. We also covered other topics like Ramsey theory and Polya theory of counting (beware the content may vary depending on the instructor). 
 
-I personally wish the class had traded some of its breadth for depth to give us more time to absorb the material. Most of the topics only consisted of one or two lectures so some of them felt rushed. I didn't get to use any of the advanced techniques I learned in this class in subsequent studies (except elementary Ramsey theory), but I did become much more confident in basic counting. 
+I personally wish the class had traded some of its breadth for depth to give us more time to absorb the material. Most of the topics only consisted of one or two lectures so some of them felt rushed. I didn't get to use many of the advanced techniques I learned in this class in subsequent studies (except probabilistic methods and elementary Ramsey theory), but I did become much more confident in basic counting. 
 
 ##### **85\-241 Social Psychology**
 ###### *Chante Cox-Boyd*
@@ -256,6 +289,7 @@ I chose this class for one of my gen-ed categories, and it ended up being one of
 ###### *Runming Li, Sonya Simkin, Yosef Alsuhaibani, Ari (Zach) Battleman*
 
 This is a student taught course on type theory. It aims to expose you to a wide range of topics in type theory that are not necessarily correlated but are all intriguing. This StuCo will help you gauge whether you want to further dive into programming language theory/logic before taking higher-level classes. For example, you'll learn about algebraic datatype, continuation, etc. from 15-312, Lean from 15-311, and content from compilers and category theory. Unfortunately I had a hard time focusing given that this course was at 7 pm on Wednesdays, and for this reason I would love to sit back in some of the lectures in the future. By the way, the instructors are current or former 150/312 TAs, so you will be in good hands. 
+<br>
 
 ## Spring 2023
 
@@ -285,6 +319,7 @@ This class requires a non-trivial amount of reading and writing for a gen-ed but
 
 ## Fall 2022
 
+<a id="15-210"></a>
 ##### **15\-210 Parallel and Sequential Data Structures and Algorithms**
 ###### *Frank Pfenning, Charlie Garrod*
 
@@ -316,7 +351,6 @@ To be totally honest, I missed most of the lectures since they started at 9 am a
 I took it because the wonderful Po-Shen Loh teaches it. Po-Shen Loh might be the most well-known CMU professor worldwide and it's for a good reason: it's hard not to be infected by his enthusiasm for math. This seminar prepares students for the Putnam competition, which is infamously challenging: it is scored out of 120 points and the median is often 0 or 1. Even if you're not sure about competition math, as long as you enjoy math, I highly recommend taking this class since it's a low-commitment way to interact with Po-Shen Loh and try some fun problems. 
 
 ##### **57\-149 Basic Harmony I**
-
 <br>
 
 ## Summer 2022
